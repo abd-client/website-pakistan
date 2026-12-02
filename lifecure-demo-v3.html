@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Cure Dental Clinic | Malir Cantt, Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. COLORS & FONTS: change a color here and it changes across the whole site ===== */
+:root{
+ --dark:#1a0d10;   /* dark backgrounds (deep wine-black) */
+ --deep:#0e0608;   /* darkest backgrounds */
+ --red:#c8102e;   /* rich crimson: numbers, badges */
+ --glow:#ff5a6e;    /* bright coral accent on dark areas */
+ --mist:#f9eeee;   /* soft blush sections */
+ --paper:#fffaf9;  /* page background */
+ --ink:#1c0f12;    /* main text */
+ --mute:#715a5e;   /* secondary text */
+ --gold:#f5b50a; --btn:#d6173b;   /* review stars */
+ --r:22px;
+ --serif:'Newsreader',Georgia,serif; --sans:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:400 17px/1.65 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.015em}
+h1{font-size:clamp(2.8rem,6.4vw,5.6rem)}h2{font-size:clamp(2rem,4vw,3.3rem)}h3{font-size:1.4rem}
+.wrap{max-width:1160px;margin:auto;padding:0 24px}
+
+/* ===== 2. BUTTONS (with a light "shine" sweep on hover) ===== */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;border-radius:99px;font-weight:600;font-size:.98rem;transition:transform .25s,box-shadow .25s}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover:after{left:130%}.btn:hover{transform:translateY(-3px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+.btn.pri{background:var(--btn);color:#fff;box-shadow:0 12px 30px -10px rgba(214,23,59,.75)}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.ghost{border:1px solid rgba(255,255,255,.4);color:#fff}
+
+/* ===== 3. NAVIGATION ===== */
+nav{position:fixed;inset:0 0 auto;z-index:50;padding:18px 0;transition:.35s}
+nav.s{background:rgba(14,6,8,.88);backdrop-filter:blur(14px);padding:10px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:.7rem;color:#fff;font-family:var(--serif);font-size:1.35rem}
+.logo img{height:42px;width:auto}
+nav ul{display:flex;gap:2rem;list-style:none;color:#f6e3e5;font-size:.95rem}
+nav ul a{position:relative;padding:4px 0}
+nav ul a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--glow);transition:width .3s}
+nav ul a:hover:after{width:100%}
+
+/* ===== 4. HERO (top of the page) ===== */
+.hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 80% 10%,#8a1226 0%,var(--dark) 42%,var(--deep) 100%);color:#fff;overflow:hidden;display:flex;align-items:center;padding:130px 0 150px}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45}
+.o1{width:440px;height:440px;background:#e0243c;top:-120px;right:-80px}
+.o2{width:300px;height:300px;background:var(--glow);bottom:60px;left:-100px;opacity:.2}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;width:100%}
+.hero p.lead{font-size:1.2rem;color:#ecd3d7;max-width:34ch;margin:1.6rem 0 2.2rem}
+.cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.stage{position:relative;height:min(64vh,560px)}
+.arch{position:absolute;right:0;top:0;width:78%;height:100%;border-radius:999px 999px 28px 28px;overflow:hidden;background:linear-gradient(160deg,#b3152f,#1a0d10);box-shadow:0 50px 80px -30px rgba(0,0,0,.6)}
+.arch img{width:100%;height:112%;object-fit:cover}
+.pic{position:absolute;left:0;bottom:-26px;width:44%;aspect-ratio:1;border-radius:26px;overflow:hidden;border:6px solid var(--deep);background:linear-gradient(160deg,#d6173b,#1a0d10);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.noimg img{display:none}
+.chip{position:absolute;padding:.8rem 1.1rem;border-radius:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);font-size:.88rem;line-height:1.35;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);animation:bob 6s ease-in-out infinite}
+.chip b{display:block;font-family:var(--serif);font-size:1.25rem;font-weight:500}
+.c1{right:-10px;top:14%}.c2{left:8%;top:46%;animation-delay:-3s}
+@keyframes bob{50%{margin-top:-8px}}
+
+/* ===== 5. NUMBERS STRIP ===== */
+.trust{position:relative;z-index:5;margin-top:-80px}
+.trust .wrap>div{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--r);box-shadow:0 40px 70px -35px rgba(28,15,18,.35);padding:2rem 1rem}
+.trust div div{text-align:center;padding:.4rem 1rem;border-right:1px solid #f1e1e3}
+.trust div div:last-child{border:0}
+.trust strong{display:block;font:500 clamp(2rem,4vw,3rem)/1 var(--serif);color:var(--red)}
+.trust span{font-size:.9rem;color:var(--mute)}
+section{padding:120px 0}
+
+/* ===== 6. ABOUT THE DENTIST ===== */
+.about .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:5rem;align-items:center}
+.portrait{position:relative;aspect-ratio:4/5;border-radius:var(--r);background:linear-gradient(160deg,#f4d9dc,#e59aa4)}
+.portrait .in{position:absolute;inset:0;border-radius:var(--r);overflow:hidden}
+.portrait img{width:100%;height:112%;object-fit:cover}
+.portrait:before{content:"";position:absolute;inset:26px -26px -26px 26px;border:1.5px solid var(--glow);border-radius:var(--r);z-index:-1;transition:inset .5s}
+.portrait:hover:before{inset:14px -14px -14px 14px}
+.about p{color:var(--mute);margin:1.3rem 0;max-width:52ch}
+.creds{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.6rem 0 2rem}
+.creds span{background:var(--mist);padding:.45rem 1rem;border-radius:99px;font-size:.9rem;color:var(--red);font-weight:600;transition:.25s}
+.creds span:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+
+/* ===== 7. TREATMENTS (plain-language, pick what bothers you) ===== */
+.svc{background:var(--mist)}
+.head{max-width:640px;margin-bottom:3rem}.head p{color:var(--mute);margin-top:1rem}
+.picker{display:grid;grid-template-columns:300px 1fr;gap:2.5rem;align-items:start}
+.opts{display:flex;flex-direction:column;gap:10px;position:sticky;top:100px}
+.opt{font:600 1rem var(--sans);text-align:left;cursor:pointer;background:#fff;border:1.5px solid transparent;border-radius:16px;padding:1.05rem 1.25rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center;transition:.3s}
+.opt:after{content:"+";font-size:1.4rem;line-height:1;color:var(--red);transition:transform .3s}
+.opt:hover{transform:translateX(6px);box-shadow:0 14px 28px -18px rgba(28,15,18,.5)}
+.opt[aria-pressed=true]{background:var(--dark);color:#fff}
+.opt[aria-pressed=true]:after{content:"→";color:var(--glow);transform:translateX(4px)}
+.panel{display:grid;gap:18px}
+.t{background:#fff;border-radius:var(--r);padding:1.8rem 2rem;opacity:0;animation:up .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*110ms);transition:transform .35s,box-shadow .35s}
+.t:hover{transform:translateY(-5px);box-shadow:0 28px 50px -30px rgba(28,15,18,.5)}
+.t p{color:var(--mute);margin:.5rem 0 .9rem;max-width:56ch}
+.t em{display:block;font-style:normal;font-size:.95rem;color:var(--ink);background:var(--mist);border-left:3px solid var(--glow);padding:.6rem .9rem;border-radius:0 12px 12px 0}
+.t small{display:block;margin-top:.9rem;color:var(--mute);font-size:.85rem}
+.note{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--dark);color:#fff;border-radius:var(--r);padding:1.4rem 2rem;opacity:0;animation:up .6s forwards;animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* ===== 8. GALLERY ===== */
+.gal{overflow:hidden}
+.gal .row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.gal figure{aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:linear-gradient(160deg,#f1c5cb,#d9707f)}
+.gal figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gal figure:hover img{transform:scale(1.08)}
+
+/* ===== 9. REVIEWS WITH STARS ===== */
+.rev{background:var(--deep);color:#fff}
+.rev h2{max-width:14ch}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:3rem 0 1rem;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.q{flex:0 0 min(420px,84%);scroll-snap-align:start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:2rem;transition:.35s}
+.q:hover{transform:translateY(-6px);background:rgba(255,255,255,.1);border-color:var(--glow)}
+.stars{display:flex;align-items:center;gap:3px;color:var(--gold);font-size:1.3rem;margin-bottom:1rem}
+.stars i{font-style:normal;opacity:0;transform:scale(.3)}
+.on .stars i{animation:pop .5s forwards;animation-delay:calc(var(--k)*90ms + 300ms)}
+.stars b{font:600 .88rem var(--sans);color:#ecd3d7;margin-left:.6rem}
+@keyframes pop{60%{transform:scale(1.35)}to{opacity:1;transform:none}}
+.q p{font:400 1.2rem/1.5 var(--serif);color:#fff0f1}
+.q cite{display:block;margin-top:1.4rem;font-style:normal;color:var(--glow);font-size:.92rem;font-weight:600}
+
+/* ===== 10. VISIT US ===== */
+.visit{background:linear-gradient(160deg,var(--red) -40%,var(--dark) 45%,var(--deep));color:#fff}
+.visit .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+.visit p{color:#ecd3d7;margin:1.3rem 0 2rem;max-width:40ch}
+.info{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:2rem;backdrop-filter:blur(10px)}
+.info div{padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.14)}.info div:last-child{border:0}
+.info small{display:block;color:var(--glow);font-weight:600;font-size:.85rem}
+.info a:hover{color:var(--glow)}
+footer{background:var(--deep);color:#b8979c;font-size:.88rem;padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.wa{display:none}
+
+/* ===== 11. SCROLL-IN ANIMATION (any element with class "rv" fades up) ===== */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.hero .rv{transition-delay:calc(var(--d,0)*140ms)}
+
+/* ===== 12. PHONE LAYOUT ===== */
+@media(max-width:860px){
+nav ul{display:none}.hero .wrap,.about .wrap,.visit .wrap{grid-template-columns:1fr;gap:3rem}
+.stage{height:380px}.picker{grid-template-columns:1fr;gap:1.5rem}
+.opts{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}
+.opt{white-space:nowrap;flex:0 0 auto}.opt:after{display:none}.opt:hover{transform:none}
+.trust .wrap>div{grid-template-columns:1fr 1fr;gap:1rem}.trust div div:nth-child(2){border:0}
+.gal .row{grid-template-columns:1fr 1fr}section{padding:84px 0}
+.wa{display:flex;position:fixed;z-index:60;left:16px;right:16px;bottom:14px}
+.wa .btn{width:100%;justify-content:center;box-shadow:0 14px 34px -8px rgba(0,0,0,.45)}body{padding-bottom:80px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}.rv,.t,.note,.stars i{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav id="nav"><div class="wrap">
+<a class="logo" href="#top"><img src="https://www.lifecuredentalclinic.com/img/logo-light.png" alt="" onerror="this.remove()">Life Cure Dental</a>
+<ul><li><a href="#about">Your dentist</a></li><li><a href="#services">Treatments</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#visit">Visit us</a></li></ul>
+<a class="btn pri" href="https://wa.me/923013532051">Book on WhatsApp</a></div></nav>
+
+<!-- ===== HERO: headline, subtext and two buttons. Edit the words here. ===== -->
+<header class="hero" id="top">
+<div class="orb o1" data-s="-.12"></div><div class="orb o2" data-s=".1"></div>
+<div class="wrap">
+<div>
+<h1 class="rv" style="--d:1">Love your smile.<br>Keep it for life.</h1>
+<p class="lead rv" style="--d:2">Gentle, honest dental care for the whole family, led by Brig (R) Dr. Shahid Ali Khan in Malir Cantt.</p>
+<div class="cta rv" style="--d:3"><a class="btn pri" href="https://wa.me/923013532051">Book a free consultation</a><a class="btn ghost" href="#services">What do you need?</a></div>
+</div>
+<div class="stage rv" style="--d:2">
+<div class="arch"><img src="https://www.lifecuredentalclinic.com/img/gallery/1.jpg" alt="Inside Life Cure Dental Clinic" data-s=".06" onerror="this.parentElement.classList.add('noimg')"></div>
+<div class="pic" data-s="-.05"><img src="https://www.lifecuredentalclinic.com/img/about.jpg" alt="Brig (R) Dr. Shahid Ali Khan" onerror="this.parentElement.classList.add('noimg')"></div>
+<div class="chip c1" data-s="-.08"><b>Mon to Sat</b>6 PM to 10 PM</div>
+<div class="chip c2" data-s=".07"><b>Free consultation</b>Message us to book</div>
+</div></div></header>
+
+<!-- ===== NUMBERS (from the clinic's own website). data-n is the number that counts up. ===== -->
+<div class="trust"><div class="wrap"><div>
+<div class="rv"><strong data-n="1100">0</strong><span>X-rays taken</span></div>
+<div class="rv"><strong data-n="1500">0</strong><span>Cleanings (scaling and polishing)</span></div>
+<div class="rv"><strong data-n="678">0</strong><span>Teeth safely removed</span></div>
+<div class="rv"><strong data-n="194">0</strong><span>Implants placed</span></div>
+</div></div></div>
+
+<!-- ===== ABOUT THE DENTIST ===== -->
+<section class="about" id="about"><div class="wrap">
+<div class="portrait rv"><div class="in"><img src="https://www.lifecuredentalclinic.com/img/about.jpg" alt="Brig (R) Dr. Shahid Ali Khan" data-s=".05" onerror="this.parentElement.parentElement.classList.add('noimg')"></div></div>
+<div class="rv">
+<h2>A surgeon’s experience, a family clinic’s warmth.</h2>
+<p>Brig (R) Dr. Shahid Ali Khan has led the dental departments at CMH Malir and PNS Shifa. Today he brings that hospital-level training to a quiet neighborhood clinic, where patients are explained every step before it happens.</p>
+<div class="creds"><span>BDS</span><span>RDS</span><span>MD Oral Surgery</span><span>PGD HCM</span></div>
+<a class="btn dark" href="https://wa.me/923013532051">Talk to the clinic</a>
+</div></div></section>
+
+<!-- ===== TREATMENTS: the cards are filled in by the script at the bottom (see "TREATMENT TEXT") ===== -->
+<section class="svc" id="services"><div class="wrap">
+<div class="head rv"><h2>Tell us what’s bothering you. We’ll show you the fix.</h2><p>No dental words needed. Pick what sounds like you, and we explain each treatment simply.</p></div>
+<div class="picker">
+<div class="opts rv" id="opts" role="group" aria-label="What brings you in"></div>
+<div class="panel" id="panel" aria-live="polite"></div>
+</div></div></section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gal"><div class="wrap">
+<div class="head rv"><h2>A calm, clean place to be treated.</h2></div>
+<div class="row">
+<figure class="rv" data-s=".04"><img src="https://www.lifecuredentalclinic.com/img/gallery/1.jpg" alt="Clinic" onerror="this.parentElement.classList.add('noimg')"></figure>
+<figure class="rv" data-s="-.05" style="margin-top:36px"><img src="https://www.lifecuredentalclinic.com/img/gallery/2.jpg" alt="Clinic" onerror="this.remove()"></figure>
+<figure class="rv" data-s=".04"><img src="https://www.lifecuredentalclinic.com/img/gallery/3.jpg" alt="Clinic" onerror="this.remove()"></figure>
+<figure class="rv" data-s="-.05" style="margin-top:36px"><img src="https://www.lifecuredentalclinic.com/img/gallery/4.jpg" alt="Clinic" onerror="this.remove()"></figure>
+</div></div></section>
+
+<!-- ===== REVIEWS: each .stars block shows 5 stars. To make one 4 stars, delete one <i>★</i>. ===== -->
+<section class="rev" id="reviews"><div class="wrap">
+<h2 class="rv">Patients say it best.</h2>
+<div class="track rv">
+<div class="q"><div class="stars" aria-label="5 out of 5 stars"><i style="--k:0">★</i><i style="--k:1">★</i><i style="--k:2">★</i><i style="--k:3">★</i><i style="--k:4">★</i><b>5.0 / 5</b></div><p>Excellent staff, proper sterilisation of equipment, clean environment, reasonable fees.</p><cite>Aamir Toufiq, patient</cite></div>
+<div class="q"><div class="stars" aria-label="5 out of 5 stars"><i style="--k:0">★</i><i style="--k:1">★</i><i style="--k:2">★</i><i style="--k:3">★</i><i style="--k:4">★</i><b>5.0 / 5</b></div><p>So comfortable that I fell asleep in the chair. The procedure went well and without pain.</p><cite>Sadiq, patient</cite></div>
+<div class="q"><div class="stars" aria-label="5 out of 5 stars"><i style="--k:0">★</i><i style="--k:1">★</i><i style="--k:2">★</i><i style="--k:3">★</i><i style="--k:4">★</i><b>5.0 / 5</b></div><p>I visited for my mom and felt she was in good hands. Everyone was gentle and explained everything.</p><cite>Kanwal Khanam, patient</cite></div>
+<div class="q"><div class="stars" aria-label="5 out of 5 stars"><i style="--k:0">★</i><i style="--k:1">★</i><i style="--k:2">★</i><i style="--k:3">★</i><i style="--k:4">★</i><b>5.0 / 5</b></div><p>Good management, nice atmosphere and well trained professionals. Keep doing great work.</p><cite>Daniyal Ali, patient</cite></div>
+</div></div></section>
+
+<!-- ===== VISIT US ===== -->
+<section class="visit" id="visit"><div class="wrap">
+<div class="rv"><h2>Ready for a smile you’re proud of?</h2>
+<p>Message us on WhatsApp and book your free consultation. Evening hours, so it fits around your day.</p>
+<div class="cta"><a class="btn pri" href="https://wa.me/923013532051">Book on WhatsApp</a><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Life+Cure+Dental+Clinic+Malir+Cantt+Karachi" target="_blank" rel="noopener">Get directions</a></div></div>
+<div class="info rv">
+<div><small>Opening hours</small>Monday to Saturday, 6:00 PM to 10:00 PM</div>
+<div><small>Address</small>Shop D-10, Ground Floor, New AD Mart, behind Aga Khan Lab, near Check Post 6, Malir Cantt, Karachi</div>
+<div><small>Call us</small><a href="tel:+923013532051">+92 301 3532051</a><br><a href="tel:+923002729070">+92 300 2729070</a><br><a href="tel:+92213449030">+92 21 34490305</a></div>
+</div></div></section>
+
+<footer><div class="wrap"><span>© Life Cure Dental Clinic</span><span>Design concept demo</span></div></footer>
+<div class="wa"><a class="btn pri" href="https://wa.me/923013532051">Book a free consultation</a></div>
+
+<script>
+/* ===== TREATMENT TEXT: edit the words here. Each group = one button on the left.
+   name = plain name patients understand, tech = the dental name, what = simple explanation, when = "you may need this if" ===== */
+const GROUPS=[
+{label:"My tooth hurts",items:[
+ {name:"Save a badly infected tooth",tech:"Root canal treatment",what:"The dentist cleans out the infection inside the tooth and seals it, so you keep your own tooth instead of losing it.",when:"Throbbing pain, pain with hot or cold, or a swollen gum."},
+ {name:"Remove a tooth that can’t be saved",tech:"Extraction (simple or surgical)",what:"A simple extraction removes a tooth you can see. A surgical one is for a tooth stuck under the gum or in the jaw, and needs a small cut.",when:"A tooth too damaged to repair, or one that is stuck below the gum."}]},
+{label:"I have a cavity or broken tooth",items:[
+ {name:"Tooth-colored filling",tech:"Composite filling",what:"Fills the hole left by decay, or a chip or crack, with material that matches the color of your tooth.",when:"You can see or feel a hole, or a tooth has chipped."},
+ {name:"Soft sealing filling",tech:"GIC filling",what:"A flexible paste that seals a cavity tightly and protects the inside of the tooth from germs.",when:"You have a cavity. Your dentist will tell you which filling suits that tooth."},
+ {name:"A cap to strengthen a weak tooth",tech:"Crown",what:"A cover that fits over a damaged tooth to bring back its shape and strength.",when:"A very worn, cracked or heavily filled tooth."}]},
+{label:"I’m missing teeth",items:[
+ {name:"A permanent replacement tooth",tech:"Dental implant",what:"A small metal post takes the place of the missing tooth’s root, and a new tooth is fixed on top.",when:"You are missing one or more teeth and want a fixed solution."},
+ {name:"Fill a gap with fixed teeth",tech:"Bridge",what:"A fixed set of teeth that fills a gap by joining to the healthy teeth on either side.",when:"A gap between your teeth that you want filled without taking anything out at night."},
+ {name:"Removable false teeth",tech:"Cast or flexible dentures",what:"Teeth you can take out and put back, to replace some of your teeth or all of them.",when:"Several or all teeth are missing."}]},
+{label:"I want straighter or whiter teeth",items:[
+ {name:"Braces to straighten teeth",tech:"Orthodontic treatment",what:"Slowly moves crooked, crowded or gapped teeth into place and corrects how your teeth bite together.",when:"Teeth that overlap, stick out or have gaps."},
+ {name:"Clear trays instead of braces",tech:"Invisible aligners",what:"Clear, removable trays that straighten your teeth without metal wires.",when:"You want straighter teeth that are hard to notice."},
+ {name:"Make teeth lighter",tech:"Teeth whitening (bleaching)",what:"A simple process that uses a bleaching gel to lift stains and make your teeth lighter.",when:"Teeth stained by tea, coffee or age."}]},
+{label:"Just a check-up or clean",items:[
+ {name:"A deep clean",tech:"Scaling and polishing",what:"Removes the plaque and hard tartar that brushing can’t, then polishes your teeth smooth.",when:"Yellow build-up, bleeding gums or bad breath. Also good every few months."},
+ {name:"A picture of the whole tooth",tech:"Peri-apical X-ray",what:"An X-ray of one tooth from the top to the root, so the dentist can see what is happening under the gum.",when:"Tooth pain, or before treatments such as a root canal."}]}
+];
+const opts=document.getElementById('opts'),panel=document.getElementById('panel');
+function show(g){
+ [...opts.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===g));
+ panel.innerHTML=GROUPS[g].items.map((t,i)=>`<div class="t" style="--i:${i}"><h3>${t.name}</h3><p>${t.what}</p><em><b>You may need this if:</b> ${t.when}</em><small>Dentists call this: ${t.tech}</small></div>`).join('')
+ +`<div class="note" style="--i:5"><span>Not sure which one you need? The first consultation is free.</span><a class="btn pri" href="https://wa.me/923013532051">Ask us on WhatsApp</a></div>`;
+}
+GROUPS.forEach((g,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=g.label;b.onclick=()=>show(i);opts.appendChild(b)});
+show(0);
+
+/* ===== ANIMATIONS: you don't need to edit this part ===== */
+const nav=document.getElementById('nav'),px=[...document.querySelectorAll('[data-s]')];
+let t=false;function f(){const y=scrollY,h=innerHeight;nav.classList.toggle('s',y>40);
+px.forEach(e=>{const r=e.getBoundingClientRect();if(r.bottom<-200||r.top>h+200)return;
+e.style.translate='0 '+((r.top+r.height/2-h/2)*parseFloat(e.dataset.s)).toFixed(1)+'px'});t=false}
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');
+const n=e.target.querySelector('[data-n]');if(n){const T=+n.dataset.n,s=performance.now();
+(function k(now){const p=Math.min((now-s)/1600,1);n.textContent=Math.round(T*(1-Math.pow(1-p,3))).toLocaleString()+(p==1?'+':'');if(p<1)requestAnimationFrame(k)})(s)}
+io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
